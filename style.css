@@ -1,0 +1,303 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+
+:root {
+  --ocean-primary: #0077b6;
+  --ocean-secondary: #00b4d8;
+  --ocean-dark: #023e8a;
+  --ocean-deep-footer: #003566;
+  --ocean-light-bg: #f2f9fc;
+  --ocean-soft-slate: #eef3f7;
+}
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  color: #1e293b;
+  background-color: #ffffff;
+  scroll-behavior: smooth;
+}
+
+.text-dark-ocean { color: var(--ocean-dark); }
+.text-ocean { color: var(--ocean-primary); }
+.bg-light-sea { background-color: var(--ocean-light-bg); }
+.bg-soft-slate { background-color: var(--ocean-soft-slate); }
+
+/* 頂部海港空拍＋透明漸層主視覺背景 */
+.hero-harbor-wrapper {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(224, 244, 252, 0.78) 0%,
+      rgba(224, 244, 252, 0.65) 45%,
+      rgba(255, 255, 255, 0.98) 100%
+    ),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80')
+      center/cover no-repeat;
+}
+
+/* 透明毛玻璃導覽列 */
+.harbor-nav {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.logo-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.brand-sub {
+  font-size: 0.7rem;
+  color: var(--ocean-dark);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.brand-main {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ocean-dark);
+  line-height: 1.25;
+}
+
+.brand-en {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ocean-primary);
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+}
+
+.harbor-nav .nav-link {
+  color: #0f172a;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.harbor-nav .nav-link:hover,
+.harbor-nav .nav-link.active-link {
+  color: var(--ocean-primary);
+}
+
+.harbor-nav .nav-link.active-link::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2.5px;
+  background-color: var(--ocean-primary);
+  border-radius: 2px;
+}
+
+/* 右側白色膠囊 English 按鈕 */
+.btn-lang-pill {
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--ocean-dark);
+  border: 1px solid rgba(0, 119, 182, 0.15);
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.88rem;
+  transition: all 0.2s ease;
+}
+
+.btn-lang-pill:hover {
+  background-color: #ffffff;
+  color: var(--ocean-primary);
+}
+
+.lang-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--ocean-primary);
+  display: inline-block;
+}
+
+.hero-title {
+  letter-spacing: 2px;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.8);
+}
+
+/* YouTube 影片框與未填網址防呆樣式 */
+.youtube-slot {
+  background: linear-gradient(135deg, #dff3fc 0%, #c4e8f8 100%);
+}
+
+.youtube-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--ocean-dark);
+  font-weight: 600;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* 雙欄活動花絮照片輪播 */
+.photo-caption-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 16px 14px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+}
+
+.photo-caption-badge {
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #1e293b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.custom-bar-indicators [data-bs-target] {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #cbd5e1;
+  border: none;
+  opacity: 1;
+  margin: 0 4px;
+  transition: all 0.25s ease;
+}
+
+.custom-bar-indicators .active {
+  background-color: var(--ocean-primary);
+  width: 36px;
+}
+
+/* 三大核心領域卡片（頂部亮藍條 + 右下角浮水印數字） */
+.domain-card {
+  background-color: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.domain-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(2, 62, 138, 0.12) !important;
+}
+
+.domain-top-bar {
+  height: 8px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--ocean-primary), var(--ocean-secondary));
+}
+
+.domain-code {
+  font-size: 1.5rem;
+  color: var(--ocean-primary);
+  line-height: 1.1;
+}
+
+.domain-en {
+  font-size: 0.95rem;
+}
+
+.watermark-num {
+  position: absolute;
+  right: 18px;
+  bottom: 4px;
+  font-size: 4rem;
+  font-weight: 900;
+  color: rgba(0, 119, 182, 0.08);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 深海藍頁尾 */
+.footer-deep-ocean {
+  background-color: var(--ocean-deep-footer);
+}
+
+/* 捲動進場動畫初始狀態 */
+.reveal-up {
+  opacity: 0;
+}
+
+/* 最新消息現代卡片式設計 */
+.bg-ocean-soft {
+  background-color: #e0f4fc;
+}
+
+.border-ocean-subtle {
+  border-color: rgba(0, 119, 182, 0.12) !important;
+}
+
+.news-card {
+  background: linear-gradient(180deg, #f8fcff 0%, #ffffff 100%);
+  border: 1px solid rgba(0, 119, 182, 0.14);
+}
+
+.news-top-accent {
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--ocean-dark), var(--ocean-primary), var(--ocean-secondary));
+}
+
+.news-icon-box {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, var(--ocean-primary), var(--ocean-secondary));
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.news-row {
+  background-color: transparent;
+  border-radius: 10px !important;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.news-row + .news-row {
+  border-top: 1px dashed rgba(0, 119, 182, 0.15) !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+.news-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--ocean-secondary);
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.news-arrow {
+  width: 30px;
+  height: 30px;
+  background-color: #e0f4fc;
+  color: var(--ocean-primary);
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.news-row:hover {
+  background-color: #edf8fd !important;
+  padding-left: 1.25rem !important;
+}
+
+.news-row:hover .news-dot {
+  background-color: var(--ocean-primary);
+  transform: scale(1.35);
+}
+
+.news-row:hover .news-arrow {
+  background-color: var(--ocean-primary);
+  color: #ffffff;
+  transform: translateX(3px);
+}
